@@ -1,0 +1,128 @@
+/* =====================================================================
+   gallery.css — photo grid + lightbox for the "From the bakery" section.
+   JS: js/gallery.js
+   ===================================================================== */
+
+.gallery {
+  padding-block: var(--section-y);
+  background: var(--color-surface);
+  border-block: 1px solid var(--color-line);
+}
+
+/* --- Grid ------------------------------------------------------------- */
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+
+.gallery__item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: transform var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease),
+              border-color var(--dur) var(--ease);
+}
+
+.gallery__item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-accent);
+}
+
+/* --- Thumbnails (swap for real <img> when photos are available) ------- */
+
+.gallery__thumb {
+  display: block;
+  aspect-ratio: 4 / 3;
+}
+
+.gallery__caption {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+/* Placeholder gradients — replace each with:
+   <img src="assets/gallery-1.jpg" alt="…"> */
+
+.gallery__thumb--g1 { background: linear-gradient(140deg, #C2703D, #6E3A1C); }
+.gallery__thumb--g2 { background: linear-gradient(140deg, #E9A87C, #A85B2C); }
+.gallery__thumb--g3 { background: linear-gradient(140deg, #D9B38C, #8F6B4A); }
+.gallery__thumb--g4 { background: linear-gradient(140deg, #A85B2C, #4A2A14); }
+.gallery__thumb--g5 { background: linear-gradient(140deg, #F6E7DA, #C2703D); }
+.gallery__thumb--g6 { background: linear-gradient(140deg, #8F4B24, #2E1A0E); }
+
+/* --- Lightbox --------------------------------------------------------- */
+
+.lightbox {
+  width: min(46rem, calc(100% - var(--gutter) * 2));
+  padding: 0;
+  background: var(--color-surface);
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.lightbox::backdrop { background: rgba(31, 26, 23, 0.7); }
+
+.lightbox__visual {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.lightbox__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+}
+
+.lightbox__caption {
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+.lightbox__controls {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.lightbox__btn {
+  padding: 0.4em 0.9em;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.lightbox__btn:hover {
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+  color: #fff;
+}
+
+/* --- Responsive ------------------------------------------------------- */
+
+@media (max-width: 30em) {
+  .lightbox__body { flex-direction: column; align-items: stretch; }
+  .lightbox__controls { justify-content: space-between; }
+}
