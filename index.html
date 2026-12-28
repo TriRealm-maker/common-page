@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/about.css">
   <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/gallery.css">
   <link rel="stylesheet" href="css/contact.css">
   <link rel="stylesheet" href="css/footer.css">
 </head>
@@ -197,6 +198,84 @@
 
         <p class="menu__empty" hidden>No bakes in this category today — check back tomorrow.</p>
       </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- SECTION: Photo gallery + lightbox                          -->
+    <!-- Files: css/gallery.css, js/gallery.js                       -->
+    <!-- ========================================================== -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">From the bakery</p>
+          <h2 id="gallery-title">Life behind the counter</h2>
+          <p class="section-head__sub">Select a photo to view it larger.</p>
+        </header>
+
+        <!-- NEW FEATURE: more photos go in this list -->
+        <ul class="gallery__grid">
+          <li>
+            <button class="gallery__item" type="button" data-visual="g1"
+              data-caption="Country sourdough cooling on the rack, 6:15am.">
+              <span class="gallery__thumb gallery__thumb--g1" role="img"
+                aria-label="Country sourdough loaves cooling on a wooden rack"></span>
+              <span class="gallery__caption">Cooling rack, 6:15am</span>
+            </button>
+          </li>
+          <li>
+            <button class="gallery__item" type="button" data-visual="g2"
+              data-caption="Croissants straight out of the oven.">
+              <span class="gallery__thumb gallery__thumb--g2" role="img"
+                aria-label="Golden croissants on a baking tray"></span>
+              <span class="gallery__caption">Croissants, straight out</span>
+            </button>
+          </li>
+          <li>
+            <button class="gallery__item" type="button" data-visual="g3" data-caption="Shaping the seeded rye by hand.">
+              <span class="gallery__thumb gallery__thumb--g3" role="img"
+                aria-label="Baker's hands shaping a round of rye dough"></span>
+              <span class="gallery__caption">Shaping the rye</span>
+            </button>
+          </li>
+          <li>
+            <button class="gallery__item" type="button" data-visual="g4"
+              data-caption="The original brick oven room, unchanged since 1985.">
+              <span class="gallery__thumb gallery__thumb--g4" role="img"
+                aria-label="Brick oven with loaves baking inside"></span>
+              <span class="gallery__caption">The brick oven room</span>
+            </button>
+          </li>
+          <li>
+            <button class="gallery__item" type="button" data-visual="g5"
+              data-caption="Saturday market stall on the high street.">
+              <span class="gallery__thumb gallery__thumb--g5" role="img"
+                aria-label="Bakery stall at the Saturday market"></span>
+              <span class="gallery__caption">Saturday market stall</span>
+            </button>
+          </li>
+          <li>
+            <button class="gallery__item" type="button" data-visual="g6"
+              data-caption="Finishing a celebration cake before opening.">
+              <span class="gallery__thumb gallery__thumb--g6" role="img"
+                aria-label="Decorator finishing a celebration cake"></span>
+              <span class="gallery__caption">Cake finishing</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Lightbox: opened by js/gallery.js -->
+      <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+        <div class="lightbox__visual gallery__thumb--g1" aria-hidden="true"></div>
+        <div class="lightbox__body">
+          <p class="lightbox__caption"></p>
+          <div class="lightbox__controls">
+            <button class="lightbox__btn" type="button" data-lightbox="prev">← Prev</button>
+            <button class="lightbox__btn" type="button" data-lightbox="next">Next →</button>
+            <button class="lightbox__btn" type="button" data-lightbox="close">Close</button>
+          </div>
+        </div>
+      </dialog>
     </section>
 
     <!-- ========================================================== -->
