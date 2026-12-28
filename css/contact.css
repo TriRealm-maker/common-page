@@ -1,0 +1,128 @@
+/* =====================================================================
+   contact.css — opening hours, address and the pickup order form.
+   JS: js/contact-form.js
+   ===================================================================== */
+
+.visit {
+  padding-block: var(--section-y);
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.visit h2,
+.visit h3 { color: #fff; }
+
+.visit__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.visit .eyebrow { color: #E9A87C; }
+
+/* --- Hours & address -------------------------------------------------- */
+
+.hours {
+  margin-top: var(--space-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.hours > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.hours dt { color: rgba(251, 248, 244, 0.75); }
+.hours dd { margin: 0; font-weight: 600; }
+
+.visit__address {
+  margin-top: var(--space-5);
+  font-style: normal;
+  color: rgba(251, 248, 244, 0.85);
+  line-height: 1.9;
+}
+
+.visit__address a { color: #F3C7A6; }
+
+/* --- Form ------------------------------------------------------------- */
+
+.visit__form-wrap {
+  padding: var(--space-6);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.visit__form-wrap h3 { color: var(--color-ink); }
+
+.visit__form-intro {
+  margin-top: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+.order-form {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.field { display: grid; gap: var(--space-2); }
+
+.field label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  padding: 0.75em 0.9em;
+  font: inherit;
+  font-size: var(--fs-base);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--color-accent-strong);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] { border-color: var(--color-error); }
+
+.field__error {
+  font-size: var(--fs-sm);
+  color: var(--color-error);
+}
+
+.form-status {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+.form-status[data-state="success"] { color: var(--color-success); }
+.form-status[data-state="error"]   { color: var(--color-error); }
+
+.order-form .btn { justify-self: start; }
+
+/* --- Responsive ------------------------------------------------------- */
+
+@media (max-width: 60em) {
+  .visit__inner { grid-template-columns: 1fr; gap: var(--space-6); }
+}
+
+@media (max-width: 30em) {
+  .visit__form-wrap { padding: var(--space-5); }
+}

@@ -1,0 +1,62 @@
+/* =====================================================================
+   tokens.css — every colour, font, spacing and motion value lives here.
+   Change the look of the whole site by editing this file only.
+   ===================================================================== */
+
+:root {
+  /* --- Colour: one warm amber accent + neutrals ---------------------- */
+  --color-accent:        #C2703D; /* decorative: large text, borders, marks */
+  --color-accent-strong: #A85B2C; /* interactive: buttons, links (AA on white) */
+  --color-accent-soft:   #F6E7DA; /* tinted backgrounds */
+
+  --color-bg:     #FBF8F4;  /* page background (warm off-white) */
+  --color-surface:#FFFFFF;  /* cards, form fields */
+  --color-ink:    #1F1A17;  /* primary text */
+  --color-muted:  #5C534C;  /* secondary text (7.5:1 on white) */
+  --color-line:   #E8E0D6;  /* borders, dividers */
+
+  --color-success: #15803D;
+  --color-error:   #B42318;
+
+  /* --- Typography ---------------------------------------------------- */
+  --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --fs-xs:   0.8125rem;  /* 13px */
+  --fs-sm:   0.9375rem;  /* 15px */
+  --fs-base: 1rem;       /* 16px */
+  --fs-md:   1.125rem;   /* 18px */
+  --fs-lg:   1.375rem;   /* 22px */
+  --fs-xl:   clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --fs-hero: clamp(2.25rem, 1.4rem + 4vw, 4rem);
+
+  --lh-tight: 1.15;
+  --lh-body:  1.65;
+
+  /* --- Spacing scale (4px base) -------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* --- Layout -------------------------------------------------------- */
+  --container: 70rem;      /* max content width */
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-y: clamp(3.5rem, 8vw, 6rem);
+
+  /* --- Shape, elevation, motion -------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 1px 2px rgba(31, 26, 23, 0.06);
+  --shadow-md: 0 8px 24px rgba(31, 26, 23, 0.08);
+
+  --ease: cubic-bezier(0.2, 0.6, 0.3, 1);
+  --dur: 180ms;
+}

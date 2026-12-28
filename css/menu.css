@@ -1,0 +1,115 @@
+/* =====================================================================
+   menu.css — filter chips and the bakes grid.
+   JS: js/menu-filter.js
+   ===================================================================== */
+
+.menu {
+  padding-block: var(--section-y);
+}
+
+/* --- Filter chips ----------------------------------------------------- */
+
+.menu__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.chip {
+  padding: 0.5em 1.1em;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease),
+              border-color var(--dur) var(--ease),
+              color var(--dur) var(--ease);
+}
+
+.chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent-strong);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+  color: #fff;
+}
+
+/* --- Grid ------------------------------------------------------------- */
+
+.menu__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+
+.menu__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  transition: transform var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease),
+              border-color var(--dur) var(--ease);
+}
+
+.menu__item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-accent);
+}
+
+.menu__item[hidden] { display: none; }
+
+.menu__item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.menu__item-top h3 { font-size: var(--fs-md); }
+
+.menu__price {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--color-accent-strong);
+  white-space: nowrap;
+}
+
+.menu__item p {
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+  flex-grow: 1;
+}
+
+.tag {
+  align-self: flex-start;
+  padding: 0.15em 0.7em;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-accent-strong);
+  background: var(--color-accent-soft);
+  border-radius: 999px;
+}
+
+.menu__empty {
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--color-muted);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius-md);
+}

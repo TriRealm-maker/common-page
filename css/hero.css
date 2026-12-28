@@ -1,0 +1,74 @@
+/* =====================================================================
+   hero.css — opening banner at the top of the page.
+   ===================================================================== */
+
+.hero {
+  padding-block: var(--section-y);
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, var(--color-accent-soft), transparent 70%),
+    var(--color-bg);
+  overflow: hidden;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.hero__content h1 { margin-bottom: var(--space-5); }
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* --- Decorative visual ------------------------------------------------ */
+
+.hero__visual {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(150deg, var(--color-accent) 0%, #8F4B24 55%, #6E3A1C 100%);
+  box-shadow: var(--shadow-md);
+}
+
+.hero__visual::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-5);
+  border: 2px dashed rgba(255, 255, 255, 0.35);
+  border-radius: calc(var(--radius-lg) - 8px);
+}
+
+.hero__badge {
+  position: absolute;
+  left: var(--space-5);
+  bottom: var(--space-5);
+  right: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.hero__badge-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--color-accent-strong);
+}
+
+.hero__badge-label { font-size: var(--fs-sm); color: var(--color-muted); }
+
+/* --- Responsive ------------------------------------------------------- */
+
+@media (max-width: 60em) {
+  .hero__inner { grid-template-columns: 1fr; gap: var(--space-6); }
+  .hero__visual { aspect-ratio: 16 / 10; }
+}

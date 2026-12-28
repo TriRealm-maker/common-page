@@ -1,0 +1,73 @@
+/* =====================================================================
+   about.css — two-column story section.
+   ===================================================================== */
+
+.about {
+  padding-block: var(--section-y);
+  background: var(--color-surface);
+  border-block: 1px solid var(--color-line);
+}
+
+.about__inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.about__text h2 { margin-bottom: var(--space-5); }
+.about__text p + p { margin-top: var(--space-4); }
+.about__text p { color: var(--color-muted); max-width: 55ch; }
+
+/* --- Key facts -------------------------------------------------------- */
+
+.about__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  list-style: none;
+  padding: 0;
+  margin-top: var(--space-6);
+}
+
+.about__facts strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  color: var(--color-accent-strong);
+}
+
+.about__facts span {
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+/* --- Figure ----------------------------------------------------------- */
+
+.about__figure { margin: 0; }
+
+.about__photo {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      var(--color-accent-soft) 0 18px,
+      var(--color-bg) 18px 36px
+    );
+  border: 1px solid var(--color-line);
+}
+
+.about__figure figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* --- Responsive ------------------------------------------------------- */
+
+@media (max-width: 60em) {
+  .about__inner { grid-template-columns: 1fr; gap: var(--space-6); }
+  .about__facts { gap: var(--space-5); }
+}
